@@ -1,0 +1,55 @@
+# Codex execution policy rules — HeyDoctor Docker & Infra
+
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+    justification = "Destructive recursive forced deletion is blocked for workspace safety.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "Force-pushing can overwrite shared repository history.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-f"],
+    decision = "forbidden",
+    justification = "Force-pushing can overwrite shared repository history.",
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Hard reset discards uncommitted work; confirm and use safer alternatives.",
+)
+
+prefix_rule(
+    pattern = ["docker", "system", "prune"],
+    decision = "forbidden",
+    justification = "Pruning Docker system resources can delete needed images, caches, or volumes.",
+)
+
+prefix_rule(
+    pattern = ["docker", "volume", "rm"],
+    decision = "forbidden",
+    justification = "Removing Docker volumes can permanently destroy database state.",
+)
+
+prefix_rule(
+    pattern = ["docker", "compose", "down", "-v"],
+    decision = "forbidden",
+    justification = "Tearing down Compose with -v permanently destroys persistent volumes.",
+)
+
+prefix_rule(
+    pattern = ["docker-compose", "down", "-v"],
+    decision = "forbidden",
+    justification = "Tearing down Compose with -v permanently destroys persistent volumes.",
+)
+
+prefix_rule(
+    pattern = ["docker", "compose", "up"],
+    decision = "prompt",
+    justification = "Confirm before starting or recreating containers.",
+)
