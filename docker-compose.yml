@@ -10,7 +10,7 @@ services:
         REACT_APP_KAKAO_MAP_APP_KEY: ${REACT_APP_KAKAO_MAP_APP_KEY:-}
         REACT_APP_KAKAO_CHAT_URL: ${REACT_APP_KAKAO_CHAT_URL:-https://pf.kakao.com/_xoxlxdrxj/chat}
     environment:
-      PORT: ${FRONTEND_PORT:-34812}
+      PORT: ${FRONTEND_PORT:-3000}
     volumes:
       - build_folder:/frontend/build
     security_opt:
